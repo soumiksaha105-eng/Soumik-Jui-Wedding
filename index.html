@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Soumik &amp; Jui | Wedding Reception Invitation</title>
+  <title>Soumik & Jui | Wedding Reception Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --crimson: #6b1124;
-      --crimson-dark: #450815;
+      --crimson-dark: #3f0612;
       --gold: #d4af37;
-      --gold-light: #f3e5ab;
+      --gold-light: #f5e6b3;
       --cream: #fdf8f0;
       --text-dark: #2c1618;
     }
@@ -21,72 +21,82 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      overflow-y: scroll;
     }
 
     body {
       min-height: 100vh;
-      min-height: 100dvh;
-      background: radial-gradient(circle at center, #3b0813 0%, #1a0308 100%);
+      background: radial-gradient(circle at center, #3b0813 0%, #160206 100%);
       font-family: 'Cormorant Garamond', serif;
       color: var(--text-dark);
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 14px;
+      padding: 16px 12px 32px;
       overflow-x: hidden;
     }
 
-    /* Continuous Showering Rose Petals */
-    .petals-layer {
+    /* Showering Rose Petals Layer */
+    .petals-container {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      z-index: 50;
+      z-index: 999;
       overflow: hidden;
     }
 
     .petal {
       position: absolute;
-      top: -10%;
+      top: -30px;
       width: 14px;
       height: 18px;
-      background: radial-gradient(circle at 30% 30%, #f48fb1, #ad1457 70%, #6b1124);
-      border-radius: 75% 15% 75% 15%;
+      background: radial-gradient(circle at 30% 30%, #e63956, #8f1126);
+      border-radius: 14px 0 14px 0;
       opacity: 0.78;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
       animation: fallPetal linear infinite;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
     .petal.blush {
-      background: radial-gradient(circle at 30% 30%, #fce4ec, #f06292 75%, #c2185b);
+      background: radial-gradient(circle at 30% 30%, #f7a8b8, #c94a6a);
+      width: 12px;
+      height: 15px;
     }
 
     @keyframes fallPetal {
       0% {
-        transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg);
+        transform: translate3d(0, -10px, 0) rotate(0deg) rotateX(0deg);
         opacity: 0;
       }
       12% {
         opacity: 0.82;
       }
       88% {
-        opacity: 0.78;
+        opacity: 0.75;
       }
       100% {
-        transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(360deg) rotateX(180deg);
+        transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(360deg) rotateX(180deg);
         opacity: 0;
       }
     }
 
+    /* Main Card Container - Constant Width & Centered */
     .card-wrapper {
       position: relative;
       width: 100%;
-      max-width: 480px;
+      max-width: 440px;
+      margin: 0 auto;
       background: var(--cream);
       border-radius: 16px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 0 2px var(--gold);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.75), 0 0 0 2px var(--gold);
       overflow: hidden;
-      z-index: 10;
     }
 
     .card-inner-border {
@@ -96,39 +106,60 @@
       position: relative;
       overflow: hidden;
       background: linear-gradient(180deg, #fffdf9 0%, #faf0e1 100%);
+      transition: height 1.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* ================= PAGE 1: COMPACT COVER PAGE ================= */
+    /* ================= PAGE 1: COMPACT COVER ================= */
     .cover-overlay {
       position: relative;
       z-index: 20;
-      background: radial-gradient(circle at top, #7c152b 0%, var(--crimson-dark) 100%);
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.16) 0px,
+          rgba(255, 255, 255, 0.04) 14px,
+          rgba(0, 0, 0, 0.2) 28px
+        ),
+        radial-gradient(circle at top, #85162e 0%, var(--crimson-dark) 100%);
       color: var(--gold-light);
-      padding: 24px 20px 22px;
+      padding: 24px 18px 26px;
       text-align: center;
-      transform: translate3d(0, 0, 0);
-      opacity: 1;
-      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       will-change: transform, opacity;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
+      -webkit-transition: -webkit-transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease;
+      transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease;
     }
 
-    .card-wrapper.is-open .cover-overlay {
-      transform: translate3d(0, -104%, 0);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .card-wrapper.is-settled .cover-overlay {
+    .cover-overlay.lifting {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
     }
 
+    .cover-overlay.unveiled {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      -webkit-transform: translate3d(0, -104%, 0);
+      transform: translate3d(0, -104%, 0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .royal-subtitle {
       font-family: 'Montserrat', sans-serif;
       font-size: 0.7rem;
-      letter-spacing: 2.5px;
+      letter-spacing: 2.8px;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 6px;
@@ -136,38 +167,38 @@
 
     .royal-names {
       font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(1.75rem, 6.5vw, 2.15rem);
+      font-size: 1.95rem;
       color: #fff8e7;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      margin-bottom: 8px;
       line-height: 1.2;
     }
 
     .amp-space {
       display: inline-block;
-      margin: 0 0.2em;
+      margin: 0 7px;
       color: var(--gold);
     }
 
     .royal-date-badge {
       display: inline-block;
-      padding: 4px 14px;
+      padding: 5px 16px;
       border-top: 1px solid var(--gold);
       border-bottom: 1px solid var(--gold);
-      font-size: 1rem;
+      font-size: 1.02rem;
       letter-spacing: 0.8px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       color: var(--gold-light);
     }
 
     .cover-portrait-frame {
-      width: 185px;
-      height: 230px;
-      margin: 0 auto 14px;
-      border-radius: 95px 95px 14px 14px;
+      width: 196px;
+      height: 242px;
+      margin: 0 auto 18px;
+      border-radius: 98px 98px 14px 14px;
       padding: 5px;
       background: linear-gradient(135deg, var(--gold), #fff1b8, var(--gold));
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
       animation: gentleFloat 4s ease-in-out infinite;
     }
 
@@ -175,27 +206,26 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 90px 90px 10px 10px;
+      border-radius: 93px 93px 10px 10px;
       display: block;
     }
 
     @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -5px, 0); }
     }
 
     /* Interactive Pull Rope & Tassel */
     .rope-zone {
       position: relative;
-      display: flex;
+      display: inline-flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding-top: 2px;
       cursor: grab;
-      touch-action: none;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: none;
+      padding: 2px 24px 4px;
     }
 
     .rope-zone:active {
@@ -204,60 +234,48 @@
 
     .rope-cord {
       width: 6px;
-      height: 46px;
+      height: 54px;
       background: repeating-linear-gradient(
         45deg,
-        #f3e5ab,
-        #f3e5ab 4px,
+        #f5e6b3,
+        #f5e6b3 4px,
         #b8860b 4px,
         #b8860b 8px
       );
       border-radius: 3px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-      transition: height 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      transition: height 0.22s ease-out;
     }
 
-    .tassel-head {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .rope-knot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff3c4, #b8860b);
+      border: 1px solid #fff3c4;
+      margin-top: -2px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .rope-tassel {
+      width: 22px;
+      height: 32px;
+      background: linear-gradient(180deg, #e5c158 0%, #b8860b 100%);
+      clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
+      margin-top: -2px;
       animation: tasselSway 2.8s ease-in-out infinite;
       transform-origin: top center;
     }
 
     @keyframes tasselSway {
-      0%, 100% { transform: rotate(-2.5deg); }
-      50% { transform: rotate(2.5deg); }
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
     }
 
-    .tassel-knot {
-      width: 16px;
-      height: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff3c4, #d4af37 65%, #8c6200);
-      border: 1px solid #fff3c4;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
-    }
-
-    .tassel-skirt {
-      width: 24px;
-      height: 30px;
-      margin-top: -2px;
-      background: repeating-linear-gradient(
-        90deg,
-        #f3e5ab 0px,
-        #d4af37 2px,
-        #9e7308 3px,
-        #f3e5ab 5px
-      );
-      clip-path: polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%);
-      border-bottom: 2px solid #fff3c4;
-    }
-
-    .pull-hint {
+    .rope-hint {
       margin-top: 8px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--gold-light);
@@ -266,36 +284,39 @@
 
     /* ================= PAGE 2: INSIDE RECEPTION PAGE ================= */
     .inside-page {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 28px 18px 30px;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      -webkit-transition: opacity 1.3s ease;
+      transition: opacity 1.3s ease;
+    }
+
+    .inside-page.collapsed {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      max-height: 0;
+      height: 0;
       overflow: hidden;
-      opacity: 0;
-      padding: 28px 18px;
-      text-align: center;
-      transform: scale(0.98);
-      transition: opacity 1.15s ease, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), max-height 1.15s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
+      padding-top: 0;
+      padding-bottom: 0;
     }
 
-    .card-wrapper.is-open .inside-page {
-      max-height: 2400px;
+    .inside-page.visible {
       opacity: 1;
-      transform: scale(1);
+      visibility: visible;
       pointer-events: auto;
-    }
-
-    .card-wrapper.is-settled .inside-page {
-      position: relative;
-      max-height: none;
     }
 
     .top-tag {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 2.5px;
+      font-size: 0.68rem;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
       color: var(--crimson);
       font-weight: 600;
@@ -304,16 +325,17 @@
 
     .section-title {
       font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(1.55rem, 5.8vw, 1.85rem);
+      font-size: 1.65rem;
       color: var(--crimson);
       margin-bottom: 14px;
+      line-height: 1.25;
     }
 
     .invite-body {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       line-height: 1.68;
       color: #3a1d20;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .nowrap-name {
@@ -323,89 +345,82 @@
 
     .highlight-name {
       font-weight: 700;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       color: var(--crimson);
     }
 
-    .parents-sub {
-      display: block;
-      font-size: 1.02rem;
-      line-height: 1.55;
-      margin-top: 4px;
-    }
-
     .inside-portrait-frame {
-      width: 185px;
-      height: 230px;
-      margin: 0 auto 22px;
-      border-radius: 16px;
-      padding: 5px;
+      width: 176px;
+      height: 218px;
+      margin: 0 auto 20px;
+      border-radius: 14px;
+      padding: 4px;
       background: linear-gradient(135deg, var(--crimson), var(--gold));
-      box-shadow: 0 10px 25px rgba(107, 17, 36, 0.2);
+      box-shadow: 0 10px 24px rgba(107, 17, 36, 0.22);
     }
 
     .inside-portrait-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 12px;
+      border-radius: 10px;
       display: block;
     }
 
     .event-box {
       background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.45);
+      border: 1px solid rgba(212, 175, 55, 0.48);
       border-radius: 12px;
-      padding: 18px 14px;
-      margin-bottom: 22px;
+      padding: 16px 12px;
+      margin-bottom: 18px;
     }
 
     .event-date {
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--crimson);
       line-height: 1.35;
-      margin-bottom: 4px;
+    }
+
+    .event-evening {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 3px;
     }
 
     .event-bengali-date {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-style: italic;
       color: #5c3236;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .calendar-actions {
       display: flex;
       flex-direction: column;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
     }
 
     .cal-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       width: 100%;
       max-width: 245px;
-      padding: 9px 16px;
+      padding: 9px 14px;
       border-radius: 50px;
       border: 1px solid rgba(107, 17, 36, 0.35);
       background: #fffdf9;
       color: var(--crimson);
       text-decoration: none;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
+      box-shadow: 0 2px 8px rgba(107, 17, 36, 0.08);
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(107, 17, 36, 0.08);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .cal-btn:hover {
-      background: #fff5e6;
-      transform: translateY(-1px);
     }
 
     /* Live Countdown Timer */
@@ -413,7 +428,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin: 18px 0 24px;
+      margin: 18px 0 22px;
     }
 
     .time-box {
@@ -426,85 +441,80 @@
 
     .time-number {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 600;
       display: block;
     }
 
     .time-label {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       opacity: 0.88;
     }
 
     /* Venue & Map Button */
     .venue-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--crimson);
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .venue-name {
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: var(--text-dark);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .venue-address {
-      font-size: 1.06rem;
-      line-height: 1.55;
+      font-size: 1.04rem;
+      line-height: 1.5;
       color: #4a282b;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding: 0 4px;
-      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
 
     .map-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--crimson);
       color: #fff;
       text-decoration: none;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 500;
-      letter-spacing: 0.8px;
-      padding: 12px 24px;
+      letter-spacing: 0.6px;
+      padding: 11px 22px;
       border-radius: 50px;
       border: 1px solid var(--gold);
-      box-shadow: 0 6px 18px rgba(107, 17, 36, 0.3);
-      transition: background 0.25s ease, transform 0.2s ease;
-    }
-
-    .map-btn:hover {
-      background: var(--crimson-dark);
-      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(107, 17, 36, 0.28);
+      max-width: 100%;
     }
 
     .hosts-footer {
-      margin-top: 24px;
-      font-size: 1.15rem;
-      line-height: 1.6;
+      margin-top: 22px;
+      font-size: 1.1rem;
+      line-height: 1.55;
     }
 
     .blessing-line {
       font-style: italic;
       color: var(--crimson);
-      font-size: 1.18rem;
+      font-size: 1.08rem;
     }
 
     .family-signoff {
       font-weight: 700;
-      font-size: 1.24rem;
+      font-size: 1.18rem;
       color: var(--text-dark);
       margin-top: 2px;
     }
@@ -512,70 +522,69 @@
     .contact-line {
       margin-top: 10px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.78rem;
-      line-height: 1.7;
+      font-size: 0.74rem;
       color: #5c3236;
+      line-height: 1.6;
     }
 
     .contact-line a {
       color: var(--crimson);
       text-decoration: underline;
-      font-weight: 600;
-      white-space: nowrap;
+      font-weight: 500;
     }
 
     .royal-fold-btn {
       margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       background: linear-gradient(135deg, #fff8e7 0%, #f3e5ab 100%);
       border: 1.5px solid var(--gold);
       color: var(--crimson-dark);
-      padding: 9px 22px;
+      padding: 9px 20px;
       border-radius: 50px;
       font-family: 'Montserrat', sans-serif;
       font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
+      box-shadow: 0 4px 12px rgba(184, 134, 11, 0.22);
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(107, 17, 36, 0.12);
-      transition: transform 0.2s ease;
     }
 
-    .royal-fold-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    /* Subtle Corner Audio Toggle */
-    .audio-toggle {
+    /* Unobtrusive Corner Audio Toggle */
+    .sound-toggle {
       position: fixed;
       bottom: 16px;
       right: 16px;
-      z-index: 60;
+      z-index: 1000;
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: rgba(69, 8, 21, 0.88);
+      background: rgba(63, 6, 18, 0.88);
       border: 1.5px solid var(--gold);
       color: var(--gold-light);
-      font-size: 0.95rem;
+      font-size: 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <!-- Background Music -->
-  <audio id="bgMusic" src="bengali_music.mp3" loop preload="auto" playsinline></audio>
-  <button id="audioToggle" class="audio-toggle" aria-label="Toggle Background Music" title="Toggle Music">🔇</button>
+  <!-- Background Bengali Instrumental Audio -->
+  <audio id="bgMusic" src="bengali_music.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
+
+  <button id="soundToggle" class="sound-toggle" aria-label="Toggle Background Music" title="Toggle Music">🔇</button>
 
   <!-- Continuous Showering Rose Petals -->
-  <div id="petalsLayer" class="petals-layer"></div>
+  <div id="petalsContainer" class="petals-container"></div>
 
-  <div id="cardWrapper" class="card-wrapper">
-    <div class="card-inner-border">
+  <div class="card-wrapper">
+    <div id="cardInner" class="card-inner-border">
 
       <!-- PAGE 1: COMPACT COVER PAGE -->
       <div id="coverPage" class="cover-overlay">
@@ -589,45 +598,50 @@
 
         <div id="ropeZone" class="rope-zone" role="button" tabindex="0" aria-label="Pull or tap tassel to unveil invitation">
           <div id="ropeCord" class="rope-cord"></div>
-          <div class="tassel-head">
-            <div class="tassel-knot"></div>
-            <div class="tassel-skirt"></div>
-          </div>
-          <span class="pull-hint">Pull or Tap Tassel to Unveil</span>
+          <div class="rope-knot"></div>
+          <div class="rope-tassel"></div>
+          <span class="rope-hint">Pull or Tap Tassel to Unveil</span>
         </div>
       </div>
 
       <!-- PAGE 2: INSIDE RECEPTION PAGE -->
-      <div id="insidePage" class="inside-page">
+      <div id="insidePage" class="inside-page collapsed">
         <p class="top-tag">With Great Joy &amp; Warmest Regards</p>
         <h2 class="section-title">Wedding Reception</h2>
 
-        <div class="invite-body">
+        <p class="invite-body">
           <span class="nowrap-name">Mr. Ram Krishna Saha</span> &amp;<br>
           <span class="nowrap-name">Mrs. Kumkum Saha</span><br>
           cordially invite you and your family to celebrate the wedding reception of their beloved son
           <br><span class="highlight-name">Soumik</span><br>
           with<br>
-          <span class="highlight-name">Jui</span>
-          <span class="parents-sub">
+          <span class="highlight-name">Jui</span><br>
+          <span style="font-size: 1.02rem;">
             (Daughter of <span class="nowrap-name">Mr. Jayanta Kumar Saha</span> &amp;<br>
             <span class="nowrap-name">Mrs. Bithi Rani Saha</span>, Barasat)
           </span>
-        </div>
+        </p>
 
         <div class="inside-portrait-frame">
           <img src="inside.png" alt="Soumik and Jui Outdoor Portrait">
         </div>
 
-        <p class="invite-body" style="font-size: 1.12rem;">
+        <p class="invite-body" style="font-size: 1.08rem;">
           Join us for an evening of joy, blessings, and dinner.
         </p>
 
         <div class="event-box">
-          <div class="event-date">Sunday, 31st January 2027<br>Evening</div>
+          <div class="event-date">Sunday, 31st January 2027</div>
+          <div class="event-evening">Evening</div>
           <div class="event-bengali-date">16th Magh 1433</div>
+
           <div class="calendar-actions">
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Soumik+%26+Jui+Wedding+Reception&dates=20270131T123000Z/20270131T173000Z&details=Wedding+Reception+%26+Dinner+of+Soumik+and+Jui.+Landmark%3A+After+Kalikapur+%2F+Abhisikta+More%2C+at+Purbachal+More.&location=Purbachal+Jagari+Sangha%2C+79A%2C+Purbachal+Main+Road%2C+South+Purbachal%2C+Haltu%2C+Kolkata%2C+West+Bengal+700078%2C+India" target="_blank" rel="noopener noreferrer" class="cal-btn">
+            <a
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Soumik+%26+Jui+Wedding+Reception&dates=20270131T123000Z/20270131T173000Z&details=Wedding+Reception+%26+Dinner+of+Soumik+%26+Jui.+Landmark:+After+Kalikapur+%2F+Abhisikta+More,+at+Purbachal+More.&location=Purbachal+Jagari+Sangha,+79A,+Purbachal+Main+Road,+South+Purbachal,+Haltu,+Kolkata,+West+Bengal+700078"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cal-btn"
+            >
               📅 Add to Google Calendar
             </a>
             <button type="button" class="cal-btn" onclick="downloadICS()">
@@ -671,7 +685,9 @@
           <div class="blessing-line">Soliciting your gracious presence &amp; blessings</div>
           <div class="family-signoff">The Saha Family</div>
           <div class="contact-line">
-            Contact: <a href="tel:+919477629898">9477629898</a> &bull; <a href="tel:+918981011814">8981011814</a> &bull; <a href="tel:+918017700497">8017700497</a>
+            Contact: <a href="tel:9477629898">9477629898</a> &bull;
+            <a href="tel:8981011814">8981011814</a> &bull;
+            <a href="tel:8017700497">8017700497</a>
           </div>
         </div>
 
@@ -682,170 +698,208 @@
   </div>
 
   <script>
-    // Continuous Rose Petals
+    // Rose Petals Generator
     (function createPetals() {
-      const layer = document.getElementById('petalsLayer');
-      const count = 22;
-      for (let i = 0; i < count; i++) {
+      const container = document.getElementById('petalsContainer');
+      const petalCount = 22;
+      for (let i = 0; i < petalCount; i++) {
         const petal = document.createElement('div');
-        petal.className = 'petal' + (i % 3 === 0 ? ' blush' : '');
-        petal.style.left = Math.random() * 100 + 'vw';
-        petal.style.animationDuration = (7 + Math.random() * 6) + 's';
-        petal.style.animationDelay = (-Math.random() * 12) + 's';
-        petal.style.setProperty('--drift', ((Math.random() - 0.5) * 110) + 'px');
-        const scale = 0.75 + Math.random() * 0.55;
-        petal.style.width = (14 * scale) + 'px';
-        petal.style.height = (18 * scale) + 'px';
-        layer.appendChild(petal);
+        petal.className = i % 3 === 0 ? 'petal blush' : 'petal';
+        petal.style.left = (Math.random() * 100) + '%';
+        petal.style.animationDuration = (7 + Math.random() * 7) + 's';
+        petal.style.animationDelay = (-Math.random() * 10) + 's';
+        const drift = (Math.random() * 90 - 45).toFixed(0) + 'px';
+        petal.style.setProperty('--drift', drift);
+        container.appendChild(petal);
       }
     })();
 
-    // Background Music Touch-Unlock & Toggle
+    // Touch-Unlocked Audio Playback
     const bgMusic = document.getElementById('bgMusic');
-    const audioToggle = document.getElementById('audioToggle');
-    let musicStarted = false;
+    const soundToggle = document.getElementById('soundToggle');
+    let audioStarted = false;
 
-    function tryPlayMusic() {
+    function unlockAndPlayAudio() {
       if (!bgMusic) return;
-      bgMusic.volume = 0.45;
+      bgMusic.volume = 0.55;
       const playPromise = bgMusic.play();
       if (playPromise !== undefined) {
         playPromise.then(() => {
-          musicStarted = true;
-          audioToggle.textContent = '🔊';
-        }).catch(() => {
-          // Will unlock on next user touch
-        });
+          audioStarted = true;
+          soundToggle.textContent = '🔊';
+        }).catch(() => {});
       }
     }
 
-    window.addEventListener('load', tryPlayMusic);
+    window.addEventListener('load', unlockAndPlayAudio);
     ['touchstart', 'pointerdown', 'click'].forEach(evt => {
-      document.addEventListener(evt, function unlockAudio() {
-        if (!musicStarted) {
-          tryPlayMusic();
+      document.addEventListener(evt, function firstTouch() {
+        if (!audioStarted) {
+          unlockAndPlayAudio();
         }
+        document.removeEventListener(evt, firstTouch);
       }, { passive: true });
     });
 
-    audioToggle.addEventListener('click', (e) => {
+    soundToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       if (bgMusic.paused) {
-        tryPlayMusic();
+        unlockAndPlayAudio();
       } else {
         bgMusic.pause();
-        audioToggle.textContent = '🔇';
+        soundToggle.textContent = '🔇';
       }
     });
 
-    // Interactive Pull Rope & Smooth Transition
-    const cardWrapper = document.getElementById('cardWrapper');
+    // Smooth Transitions Without Width/Zoom Shift
+    const cardInner = document.getElementById('cardInner');
+    const cover = document.getElementById('coverPage');
+    const inside = document.getElementById('insidePage');
     const ropeZone = document.getElementById('ropeZone');
     const ropeCord = document.getElementById('ropeCord');
-    const baseCordHeight = 46;
+
+    let isOpen = false;
+    let isAnimating = false;
     let isDragging = false;
     let startY = 0;
-    let currentPull = 0;
-    let settleTimer = null;
+    let pullDistance = 0;
 
     function openInvitation() {
-      tryPlayMusic();
-      clearTimeout(settleTimer);
-      cardWrapper.classList.add('is-open');
-      settleTimer = setTimeout(() => {
-        cardWrapper.classList.add('is-settled');
-        ropeCord.style.height = baseCordHeight + 'px';
-      }, 1150);
+      if (isOpen || isAnimating) return;
+      isAnimating = true;
+      isOpen = true;
+      unlockAndPlayAudio();
+
+      // Measure current cover height
+      const startHeight = cover.offsetHeight;
+      cardInner.style.height = startHeight + 'px';
+
+      // Prepare inside page underneath without collapsing width
+      inside.classList.remove('collapsed');
+      const targetHeight = inside.scrollHeight;
+
+      cover.classList.add('lifting');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          cardInner.style.height = targetHeight + 'px';
+          cover.classList.add('unveiled');
+          inside.classList.add('visible');
+        });
+      });
+
+      setTimeout(() => {
+        cardInner.style.height = 'auto';
+        ropeCord.style.height = '54px';
+        isAnimating = false;
+      }, 1500);
     }
 
     function closeInvitation() {
-      clearTimeout(settleTimer);
-      cardWrapper.classList.remove('is-settled');
-      // Force reflow so transition runs smoothly from current height back down
-      void cardWrapper.offsetHeight;
-      cardWrapper.classList.remove('is-open');
+      if (!isOpen || isAnimating) return;
+      isAnimating = true;
+      isOpen = false;
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const startHeight = inside.offsetHeight;
+      cardInner.style.height = startHeight + 'px';
+
+      // Measure cover natural height
+      cover.style.visibility = 'hidden';
+      cover.classList.remove('unveiled');
+      const targetHeight = cover.offsetHeight;
+      cover.classList.add('unveiled');
+      cover.style.visibility = 'visible';
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          cardInner.style.height = targetHeight + 'px';
+          cover.classList.remove('unveiled');
+          inside.classList.remove('visible');
+        });
+      });
+
+      setTimeout(() => {
+        cover.classList.remove('lifting');
+        inside.classList.add('collapsed');
+        cardInner.style.height = 'auto';
+        isAnimating = false;
+      }, 1500);
     }
 
-    function onDragStart(clientY) {
+    // Touch & Mouse Drag Physics for Tassel Rope
+    function startPull(clientY) {
+      if (isOpen || isAnimating) return;
       isDragging = true;
       startY = clientY;
-      currentPull = 0;
+      pullDistance = 0;
       ropeCord.style.transition = 'none';
-      tryPlayMusic();
     }
 
-    function onDragMove(clientY) {
+    function movePull(clientY) {
       if (!isDragging) return;
-      const delta = Math.max(0, Math.min(75, clientY - startY));
-      currentPull = delta;
-      ropeCord.style.height = (baseCordHeight + delta) + 'px';
+      pullDistance = Math.max(0, Math.min(85, clientY - startY));
+      ropeCord.style.height = (54 + pullDistance) + 'px';
+      if (pullDistance >= 48) {
+        isDragging = false;
+        ropeCord.style.transition = 'height 0.25s ease-out';
+        openInvitation();
+      }
     }
 
-    function onDragEnd() {
+    function endPull() {
       if (!isDragging) return;
       isDragging = false;
-      ropeCord.style.transition = 'height 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
-      if (currentPull >= 24) {
-        ropeCord.style.height = (baseCordHeight + 48) + 'px';
-        setTimeout(openInvitation, 120);
+      ropeCord.style.transition = 'height 0.22s ease-out';
+      if (pullDistance < 12) {
+        // Quick tap: gentle spring pull then smooth unveil
+        ropeCord.style.height = '84px';
+        setTimeout(() => {
+          openInvitation();
+        }, 200);
       } else {
-        // Treat short tap as a crisp spring pull
-        ropeCord.style.height = (baseCordHeight + 42) + 'px';
-        setTimeout(openInvitation, 200);
+        ropeCord.style.height = '54px';
       }
     }
 
     ropeZone.addEventListener('touchstart', (e) => {
       if (e.touches.length > 0) {
-        onDragStart(e.touches[0].clientY);
+        startPull(e.touches[0].clientY);
       }
     }, { passive: true });
 
     ropeZone.addEventListener('touchmove', (e) => {
       if (isDragging && e.touches.length > 0) {
         e.preventDefault();
-        onDragMove(e.touches[0].clientY);
+        movePull(e.touches[0].clientY);
       }
     }, { passive: false });
 
-    ropeZone.addEventListener('touchend', onDragEnd);
+    ropeZone.addEventListener('touchend', endPull);
 
     ropeZone.addEventListener('mousedown', (e) => {
-      e.preventDefault();
-      onDragStart(e.clientY);
+      startPull(e.clientY);
     });
 
     window.addEventListener('mousemove', (e) => {
-      if (isDragging) onDragMove(e.clientY);
+      if (isDragging) movePull(e.clientY);
     });
 
-    window.addEventListener('mouseup', () => {
-      if (isDragging) onDragEnd();
-    });
+    window.addEventListener('mouseup', endPull);
 
-    ropeZone.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        ropeCord.style.height = (baseCordHeight + 42) + 'px';
-        setTimeout(openInvitation, 200);
-      }
-    });
-
-    // Downloadable .ics Reminder
+    // Download .ics Calendar Reminder
     function downloadICS() {
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
         'PRODID:-//Soumik & Jui Wedding//EN',
         'BEGIN:VEVENT',
-        'UID:soumik-jui-reception-20270131@wedding',
-        'DTSTAMP:20261128T120000Z',
         'DTSTART:20270131T123000Z',
         'DTEND:20270131T173000Z',
         'SUMMARY:Soumik & Jui Wedding Reception',
-        'DESCRIPTION:Wedding Reception & Dinner of Soumik and Jui. Landmark: After Kalikapur / Abhisikta More, at Purbachal More.',
-        'LOCATION:Purbachal Jagari Sangha, 79A, Purbachal Main Road, South Purbachal, Haltu, Kolkata, West Bengal 700078, India',
+        'DESCRIPTION:Wedding Reception & Dinner of Soumik & Jui. Landmark: After Kalikapur / Abhisikta More, at Purbachal More.',
+        'LOCATION:Purbachal Jagari Sangha, 79A, Purbachal Main Road, South Purbachal, Haltu, Kolkata, West Bengal 700078',
         'BEGIN:VALARM',
         'TRIGGER:-P1D',
         'ACTION:DISPLAY',
@@ -857,12 +911,12 @@
 
       const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Soumik_Jui_Wedding_Reception.ics';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Soumik_Jui_Wedding_Reception.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
